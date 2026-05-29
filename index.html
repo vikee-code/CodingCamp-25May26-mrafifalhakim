@@ -5,66 +5,99 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Expense & Budget Visualizer</title>
     <link rel="stylesheet" href="css/style.css">
+    <!-- FIX: CDN Chart.js Resmi yang Benar untuk Menampilkan Grafik -->
     <script src="https://jsdelivr.net"></script>
 </head>
 <body>
-    <div class="container">
-        <h1>Budget Visualizer</h1>
+    <div class="app-wrapper">
+        <header>
+            <h1>Expense & Budget Visualizer</h1>
+        </header>
         
-        <div class="balance-card">
-            <h2>Total Balance</h2>
+        <!-- Total Balance Display -->
+        <div class="card balance-card">
+            <h2>TOTAL BALANCE</h2>
             <p id="total-balance">Rp 0</p>
+            <p id="monthly-total" class="monthly-sub">Bulan Ini: Rp 0</p>
         </div>
 
-        <!-- FITUR TAMBAHAN: Ringkasan Bulanan -->
-        <div class="summary-card">
-            <h3>Monthly Summary</h3>
-            <p id="monthly-total">Bulan Ini: Rp 0</p>
+        <!-- Add Transaction Form -->
+        <div class="card">
+            <h3>Add Transaction</h3>
+            <form id="expense-form">
+                <div class="form-group">
+                    <label>Item Name</label>
+                    <input type="text" id="item-name" placeholder="E.g., Cilok" required>
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" id="item-amount" placeholder="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="item-date" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="item-category" required></select>
+                </div>
+                <button type="submit" class="btn-primary">Add Transaction</button>
+            </form>
         </div>
 
-        <!-- Form Input Transaksi -->
-        <form id="expense-form">
-            <input type="text" id="item-name" placeholder="Item Name" required>
-            <input type="number" id="item-amount" placeholder="Amount" required>
-            <!-- Tambahkan input tanggal untuk filter bulanan -->
-            <input type="date" id="item-date" required>
-            <select id="item-category" required>
-                <option value="">Select Category</option>
-                <option value="Food">Food</option>
-                <option value="Transport">Transport</option>
-                <option value="Fun">Fun</option>
-            </select>
-            <button type="submit">Add Transaction</button>
-        </form>
+        <!-- Kartu Manajemen Kategori Berbasis Tab -->
+        <div class="card category-manager-card">
+            <!-- Kepala Tab (FIX: Menambahkan parameter 'this' untuk melancarkan interaksi klik) -->
+            <div class="tab-header">
+                <button type="button" class="tab-btn active" onclick="switchCategoryTab(this, 'insert-tab')">Insert</button>
+                <button type="button" class="tab-btn" onclick="switchCategoryTab(this, 'edit-tab')">Edit</button>
+            </div>
 
-        <!-- FITUR TAMBAHAN: Form Kategori Kustom -->
-        <div class="custom-category-section">
-            <h3>Add Custom Category</h3>
-            <div class="flex-row">
-                <input type="text" id="new-category-name" placeholder="New Category">
-                <button type="button" id="add-category-btn">Add</button>
+            <!-- Isi Konten Tab -->
+            <div class="tab-content">
+                <!-- Tab 1: Insert Category -->
+                <div id="insert-tab" class="tab-pane active">
+                    <h3>Add Custom Category</h3>
+                    <div class="flex-row">
+                        <input type="text" id="new-category-name" placeholder="New Category Name">
+                        <button type="button" id="add-category-btn" class="btn-secondary">Add</button>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Edit/Delete Category -->
+                <div id="edit-tab" class="tab-pane">
+                    <h3>Manage & Delete Category</h3>
+                    <ul id="manage-category-list" class="category-edit-list">
+                        <!-- Daftar kategori untuk dihapus akan di-render via JS di sini -->
+                    </ul>
+                </div>
             </div>
         </div>
 
-        <!-- Chart -->
-        <div class="chart-container">
-            <canvas id="expense-chart"></canvas>
-        </div>
+        <!-- Layout Dua Kolom -->
+        <div class="two-column-grid">
+            <!-- Kolom Kiri: Riwayat Transaksi -->
+            <div class="card grid-card">
+                <div class="card-header-inline">
+                    <h3>Transactions</h3>
+                    <select id="sort-options" class="sort-select">
+                        <option value="date-desc">Newest</option>
+                        <option value="amount-asc">Lowest Amount</option>
+                        <option value="amount-desc">Highest Amount</option>
+                        <option value="category">Category</option>
+                    </select>
+                </div>
+                <ul id="transaction-list" class="scrollable-list"></ul>
+            </div>
 
-        <!-- FITUR TAMBAHAN: Kontrol Pengurutan (Sorting) -->
-        <div class="sort-section">
-            <label for="sort-options">Sort By: </label>
-            <select id="sort-options">
-                <option value="date-desc">Date (Newest)</option>
-                <option value="amount-asc">Amount (Lowest)</option>
-                <option value="amount-desc">Amount (Highest)</option>
-                <option value="category">Category</option>
-            </select>
+            <!-- Kolom Kanan: Visual Grafik Lingkaran -->
+            <div class="card grid-card">
+                <h3>Spending by Category</h3>
+                <div class="chart-container">
+                    <canvas id="expense-chart"></canvas>
+                </div>
+            </div>
         </div>
-
-        <!-- List Transaksi -->
-        <h3>Transaction History</h3>
-        <ul id="transaction-list" class="scrollable-list"></ul>
     </div>
 
     <script src="js/app.js"></script>

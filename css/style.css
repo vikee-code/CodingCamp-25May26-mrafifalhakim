@@ -1,32 +1,284 @@
-/* Tambahan Elemen Baru Setelah MVP */
-.summary-card {
-    background: #f1c40f;
-    color: #333;
-    padding: 10px;
-    border-radius: 8px;
+:root {
+    --bg-main: #0c0c0e;
+    --bg-card: #141416;
+    --border-color: #232326;
+    --text-primary: #ffffff;
+    --text-muted: #808191;
+    
+    /* Kombinasi Diskusi Warna Kita */
+    --color-purple: #693a7e;
+    --color-orange: #ff8200;
+    --color-blue: #00b4d8;      /* Pilihan warna biru saran saya */
+    --color-danger: #ff6b6b;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.app-wrapper {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+header h1 {
+    font-size: 20px;
     text-align: center;
-    margin-bottom: 15px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin: 10px 0;
 }
-.summary-card h3 { margin: 0; font-size: 16px; }
-.summary-card p { margin: 5px 0 0 0; font-weight: bold; }
 
-.custom-category-section {
-    margin-top: 20px;
-    padding: 15px;
-    background: #f9f9f9;
-    border-radius: 8px;
-    border: 1px dashed #ccc;
+/* Pola Kartu (Card) Sesuai Referensi Gambar */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
 }
-.custom-category-section h3 { margin-top: 0; font-size: 16px; }
-.flex-row { display: flex; gap: 10px; }
+
+.balance-card {
+    text-align: center;
+    border-color: var(--border-color);
+}
+
+.balance-card h2 {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin: 0 0 8px 0;
+}
+
+#total-balance {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--color-blue); /* Menggunakan warna biru pilihan kita */
+    margin: 0;
+}
+
+.monthly-sub {
+    font-size: 14px;
+    color: var(--color-purple);
+    margin: 6px 0 0 0;
+    font-weight: 500;
+}
+
+/* Form Styling */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+label {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+input, select {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: var(--color-purple);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--color-purple);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: opacity 0.2s;
+}
+
+.btn-secondary {
+    background-color: var(--color-orange);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover { opacity: 0.9; }
+
+.flex-row { display: flex; gap: 12px; }
 .flex-row input { flex: 1; }
-#add-category-btn { background: #2c3e50; }
 
-.sort-section {
-    margin: 15px 0;
+/* Struktur Grid Dua Kolom (PC) & Fleksibel di HP */
+.two-column-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    .two-column-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card-header-inline {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-bottom: 16px;
 }
-.sort-section select { padding: 5px; font-size: 14px; }
-input[type="date"] { font-family: Arial, sans-serif; }
+
+.card-header-inline h3 { margin: 0; }
+
+.sort-select {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+/* Desain Item List Transaksi Mirip Gambar */
+.scrollable-list {
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.scrollable-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tx-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tx-title { font-weight: 500; font-size: 15px; }
+.tx-amount { color: var(--color-blue); font-weight: 600; font-size: 14px; }
+.tx-meta { color: var(--text-muted); font-size: 12px; }
+
+.delete-btn {
+    background-color: #ff4a4a20;
+    color: var(--color-danger);
+    border: 1px solid #ff4a4a40;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.delete-btn:hover { background-color: var(--color-danger); color: white; }
+
+/* Chart Sizing */
+.chart-container {
+    position: relative;
+    margin: auto;
+    width: 100%;
+    max-width: 280px;
+}
+
+/* ==========================================
+   CSS TAB MANAGEMENT KATEGORI KUSTOM
+   ========================================== */
+.category-manager-card {
+    padding-top: 12px; /* Memberikan ruang untuk header tab */
+}
+
+.tab-header {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.tab-btn:hover {
+    color: var(--text-primary);
+}
+
+.tab-btn.active {
+    background-color: var(--border-color);
+    color: var(--color-orange); /* Menggunakan aksen warna oranye pilihan kita */
+}
+
+/* Sembunyikan panel tab secara default */
+.tab-pane {
+    display: none;
+}
+
+/* Tampilkan hanya panel tab yang aktif */
+.tab-pane.active {
+    display: block;
+}
+
+/* Desain list kategori di tab Edit */
+.category-edit-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.category-edit-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 14px;
+}
+
+.cat-delete-btn {
+    background: none;
+    border: 1px solid var(--color-danger);
+    color: var(--color-danger);
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.cat-delete-btn:hover {
+    background-color: var(--color-danger);
+    color: white;
+}
