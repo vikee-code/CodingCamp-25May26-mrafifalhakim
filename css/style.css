@@ -1,0 +1,32 @@
+/* Tambahan Elemen Baru Setelah MVP */
+.summary-card {
+    background: #f1c40f;
+    color: #333;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+.summary-card h3 { margin: 0; font-size: 16px; }
+.summary-card p { margin: 5px 0 0 0; font-weight: bold; }
+
+.custom-category-section {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    border: 1px dashed #ccc;
+}
+.custom-category-section h3 { margin-top: 0; font-size: 16px; }
+.flex-row { display: flex; gap: 10px; }
+.flex-row input { flex: 1; }
+#add-category-btn { background: #2c3e50; }
+
+.sort-section {
+    margin: 15px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.sort-section select { padding: 5px; font-size: 14px; }
+input[type="date"] { font-family: Arial, sans-serif; }

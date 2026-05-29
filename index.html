@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense & Budget Visualizer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Budget Visualizer</h1>
+        
+        <div class="balance-card">
+            <h2>Total Balance</h2>
+            <p id="total-balance">Rp 0</p>
+        </div>
+
+        <!-- FITUR TAMBAHAN: Ringkasan Bulanan -->
+        <div class="summary-card">
+            <h3>Monthly Summary</h3>
+            <p id="monthly-total">Bulan Ini: Rp 0</p>
+        </div>
+
+        <!-- Form Input Transaksi -->
+        <form id="expense-form">
+            <input type="text" id="item-name" placeholder="Item Name" required>
+            <input type="number" id="item-amount" placeholder="Amount" required>
+            <!-- Tambahkan input tanggal untuk filter bulanan -->
+            <input type="date" id="item-date" required>
+            <select id="item-category" required>
+                <option value="">Select Category</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Fun">Fun</option>
+            </select>
+            <button type="submit">Add Transaction</button>
+        </form>
+
+        <!-- FITUR TAMBAHAN: Form Kategori Kustom -->
+        <div class="custom-category-section">
+            <h3>Add Custom Category</h3>
+            <div class="flex-row">
+                <input type="text" id="new-category-name" placeholder="New Category">
+                <button type="button" id="add-category-btn">Add</button>
+            </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="chart-container">
+            <canvas id="expense-chart"></canvas>
+        </div>
+
+        <!-- FITUR TAMBAHAN: Kontrol Pengurutan (Sorting) -->
+        <div class="sort-section">
+            <label for="sort-options">Sort By: </label>
+            <select id="sort-options">
+                <option value="date-desc">Date (Newest)</option>
+                <option value="amount-asc">Amount (Lowest)</option>
+                <option value="amount-desc">Amount (Highest)</option>
+                <option value="category">Category</option>
+            </select>
+        </div>
+
+        <!-- List Transaksi -->
+        <h3>Transaction History</h3>
+        <ul id="transaction-list" class="scrollable-list"></ul>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
