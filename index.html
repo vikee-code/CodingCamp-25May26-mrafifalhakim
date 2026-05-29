@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Expense & Budget Visualizer</title>
     <link rel="stylesheet" href="css/style.css">
-    <!-- FIX: CDN Chart.js Resmi yang Benar untuk Menampilkan Grafik -->
-    <script src="https://jsdelivr.net"></script>
+    <!-- Script untuk chart : Status -> failed -->
+    <!-- <script src="https://jsdelivr.net"></script> -->
 </head>
 <body>
     <div class="app-wrapper">
@@ -31,7 +31,8 @@
                 </div>
                 <div class="form-group">
                     <label>Amount</label>
-                    <input type="number" id="item-amount" placeholder="0" required>
+                    <!-- REFINEMENT: Mengubah tipe ke text agar mendukung pengetikan tanda titik secara real-time -->
+                    <input type="text" id="item-amount" placeholder="0" required inputmode="numeric">
                 </div>
                 <div class="form-group">
                     <label>Date</label>
@@ -47,7 +48,7 @@
 
         <!-- Kartu Manajemen Kategori Berbasis Tab -->
         <div class="card category-manager-card">
-            <!-- Kepala Tab (FIX: Menambahkan parameter 'this' untuk melancarkan interaksi klik) -->
+            <!-- Kepala Tab -->
             <div class="tab-header">
                 <button type="button" class="tab-btn active" onclick="switchCategoryTab(this, 'insert-tab')">Insert</button>
                 <button type="button" class="tab-btn" onclick="switchCategoryTab(this, 'edit-tab')">Edit</button>

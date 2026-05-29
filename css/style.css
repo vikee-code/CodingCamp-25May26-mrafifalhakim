@@ -8,7 +8,7 @@
     /* Kombinasi Diskusi Warna Kita */
     --color-purple: #693a7e;
     --color-orange: #ff8200;
-    --color-blue: #00b4d8;      /* Pilihan warna biru saran saya */
+    --color-blue: #00b4d8;      
     --color-danger: #ff6b6b;
 }
 
@@ -38,7 +38,7 @@ header h1 {
     margin: 10px 0;
 }
 
-/* Pola Kartu (Card) Sesuai Referensi Gambar */
+/* Pola Kartu (Card) */
 .card {
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
@@ -61,7 +61,7 @@ header h1 {
 #total-balance {
     font-size: 42px;
     font-weight: 700;
-    color: var(--color-blue); /* Menggunakan warna biru pilihan kita */
+    color: var(--color-blue); 
     margin: 0;
 }
 
@@ -129,7 +129,7 @@ button:hover { opacity: 0.9; }
 .flex-row { display: flex; gap: 12px; }
 .flex-row input { flex: 1; }
 
-/* Struktur Grid Dua Kolom (PC) & Fleksibel di HP */
+/* Struktur Grid Dua Kolom */
 .two-column-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -156,7 +156,7 @@ button:hover { opacity: 0.9; }
     font-size: 12px;
 }
 
-/* Desain Item List Transaksi Mirip Gambar */
+/* Desain Item List Transaksi */
 .scrollable-list {
     max-height: 320px;
     overflow-y: auto;
@@ -196,19 +196,9 @@ button:hover { opacity: 0.9; }
 
 .delete-btn:hover { background-color: var(--color-danger); color: white; }
 
-/* Chart Sizing */
-.chart-container {
-    position: relative;
-    margin: auto;
-    width: 100%;
-    max-width: 280px;
-}
-
-/* ==========================================
-   CSS TAB MANAGEMENT KATEGORI KUSTOM
-   ========================================== */
+/* CSS Tab Management Kategori */
 .category-manager-card {
-    padding-top: 12px; /* Memberikan ruang untuk header tab */
+    padding-top: 12px; 
 }
 
 .tab-header {
@@ -237,20 +227,17 @@ button:hover { opacity: 0.9; }
 
 .tab-btn.active {
     background-color: var(--border-color);
-    color: var(--color-orange); /* Menggunakan aksen warna oranye pilihan kita */
+    color: var(--color-orange); 
 }
 
-/* Sembunyikan panel tab secara default */
 .tab-pane {
     display: none;
 }
 
-/* Tampilkan hanya panel tab yang aktif */
 .tab-pane.active {
     display: block;
 }
 
-/* Desain list kategori di tab Edit */
 .category-edit-list {
     list-style: none;
     padding: 0;
@@ -281,4 +268,10 @@ button:hover { opacity: 0.9; }
 .cat-delete-btn:hover {
     background-color: var(--color-danger);
     color: white;
+}
+
+/* Custom Visual Date Picker */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
 }
